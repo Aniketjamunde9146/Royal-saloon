@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Royal Saloon — Premium Barbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF6EF;
+  --warm:#F3EDE0;
+  --parchment:#EDE3D0;
+  --gold:#C9963A;
+  --gold-light:#E8BF78;
+  --gold-pale:#F5E4BF;
+  --gold-dark:#9A6E20;
+  --charcoal:#1A1714;
+  --dark:#2C2520;
+  --mid:#5C5045;
+  --soft:#9A8C7A;
+  --muted:#C5B8A8;
+  --border:rgba(201,150,58,0.2);
+  --border-strong:rgba(201,150,58,0.4);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.3s,height 0.3s,background 0.3s}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.15s,width 0.3s,height 0.3s,opacity 0.3s;opacity:0.6}
+body:hover .cursor{opacity:1}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--warm)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:1.6rem 5vw;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(250,246,239,0.9);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:all 0.4s
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.45rem;font-weight:700;letter-spacing:0.06em;
+  color:var(--charcoal);text-decoration:none
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:3rem;list-style:none}
+.nav-links a{
+  font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--mid);text-decoration:none;transition:color 0.25s;font-weight:400
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-book{
+  background:var(--charcoal);color:var(--cream)!important;
+  padding:0.65rem 1.8rem;border-radius:1px;
+  transition:background 0.25s!important
+}
+.nav-book:hover{background:var(--gold-dark)!important;color:var(--cream)!important}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  padding-top:88px;
+  position:relative;
+  overflow:hidden
+}
+.hero-left{
+  padding:7vh 5vw 7vh 6vw;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:2
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.8rem;
+  font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2.2rem
+}
+.hero-tag::before,.hero-tag::after{content:'';height:1px;background:var(--gold);flex:1;max-width:40px}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.8rem,6.5vw,7rem);
+  font-weight:900;line-height:0.95;letter-spacing:-0.02em;
+  color:var(--charcoal);margin-bottom:2rem
+}
+.hero-h1 em{font-style:italic;color:var(--gold);display:block}
+.hero-sub{
+  font-size:0.95rem;font-weight:300;line-height:1.9;
+  color:var(--mid);max-width:400px;margin-bottom:3.5rem
+}
+.hero-btns{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.btn-solid{
+  background:var(--charcoal);color:var(--cream);
+  padding:1.1rem 2.8rem;border-radius:1px;
+  font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;font-weight:500;
+  transition:all 0.3s;display:inline-block;
+  border:1.5px solid var(--charcoal)
+}
+.btn-solid:hover{background:transparent;color:var(--charcoal);transform:translateY(-2px)}
+.btn-outline{
+  border:1.5px solid var(--gold);color:var(--gold-dark);
+  padding:1.1rem 2.8rem;border-radius:1px;
+  font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;font-weight:500;
+  transition:all 0.3s;display:inline-block;background:transparent
+}
+.btn-outline:hover{background:var(--gold);color:var(--cream);transform:translateY(-2px)}
+.hero-right{
+  position:relative;
+  background:linear-gradient(160deg,var(--parchment) 0%,var(--warm) 60%,var(--gold-pale) 100%);
+  display:flex;align-items:center;justify-content:center;overflow:hidden
+}
+.hero-right::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 30%,rgba(201,150,58,0.15) 0%,transparent 65%);
+}
+.hero-stats-bar{
+  position:absolute;bottom:0;left:0;right:0;
+  background:var(--charcoal);
+  padding:1.8rem 5vw;
+  display:flex;justify-content:space-around;align-items:center;
+  border-top:2px solid var(--gold)
+}
+.hero-stat{text-align:center}
+.hero-stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;color:var(--gold-light);line-height:1
+}
+.hero-stat-l{
+  font-size:0.63rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:rgba(250,246,239,0.4);margin-top:0.3rem
+}
+.hero-stat-div{width:1px;height:40px;background:rgba(201,150,58,0.25)}
+
+/* ── SVG BARBER SCENE ── */
+.svg-scene{width:90%;max-width:520px;position:relative;z-index:2;filter:drop-shadow(0 30px 60px rgba(26,23,20,0.2))}
+
+/* ── MARQUEE STRIP ── */
+.marquee-strip{
+  background:var(--charcoal);
+  padding:1.2rem 0;
+  overflow:hidden;
+  border-top:1px solid rgba(201,150,58,0.3);
+  border-bottom:1px solid rgba(201,150,58,0.3)
+}
+.marquee-track{
+  display:flex;gap:0;
+  animation:marquee 25s linear infinite;
+  white-space:nowrap
+}
+.marquee-item{
+  font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:rgba(250,246,239,0.45);padding:0 2.5rem;
+  display:flex;align-items:center;gap:1.5rem
+}
+.marquee-item::after{content:'✦';color:var(--gold);opacity:0.6}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── GENERIC SECTION ── */
+.sec{padding:9rem 6vw}
+.sec-alt{background:var(--warm)}
+.sec-dark{background:var(--charcoal)}
+.sec-parchment{background:var(--parchment)}
+
+.sec-label{
+  font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.8rem
+}
+.sec-label::before{content:'';width:2rem;height:1px;background:var(--gold)}
+.sec-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,4.5vw,4.5rem);
+  font-weight:700;line-height:1.05;letter-spacing:-0.01em;
+  color:var(--charcoal)
+}
+.sec-h2 em{font-style:italic;color:var(--gold)}
+.sec-h2-light{color:var(--cream)}
+.sec-h2-light em{color:var(--gold-light)}
+.sec-body{
+  font-size:0.92rem;font-weight:300;line-height:1.9;
+  color:var(--mid);max-width:520px;margin-top:1.5rem
+}
+.sec-body-light{color:rgba(250,246,239,0.55)}
+
+/* ── INTRO SPLIT ── */
+.intro-split{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.intro-left .sec-h2{font-size:clamp(2.2rem,4vw,3.8rem)}
+.intro-nums{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3.5rem}
+.intro-num{
+  padding:2rem;
+  border:1px solid var(--border);
+  border-radius:2px;background:var(--cream)
+}
+.intro-num-n{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;font-weight:700;color:var(--gold);line-height:1
+}
+.intro-num-l{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--soft);margin-top:0.4rem}
+.intro-right{position:relative}
+.intro-quote{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.4rem,2.5vw,2rem);
+  font-style:italic;font-weight:400;
+  color:var(--charcoal);line-height:1.4;
+  padding:3rem;
+  background:var(--warm);
+  border-left:3px solid var(--gold);
+  position:relative
+}
+.intro-quote::before{
+  content:'\201C';
+  font-size:8rem;color:var(--gold-pale);
+  position:absolute;top:-1rem;left:1.5rem;
+  font-family:'Playfair Display',serif;line-height:1
+}
+.intro-attr{
+  font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--soft);margin-top:1.5rem;
+  padding:0 3rem 2rem
+}
+
+/* ── SERVICES ── */
+.services-heading{text-align:center;margin-bottom:5rem}
+.services-heading .sec-label{justify-content:center}
+.services-heading .sec-label::before{display:none}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border)
+}
+.svc{
+  background:var(--warm);padding:3.5rem 2.5rem;
+  position:relative;overflow:hidden;transition:background 0.3s
+}
+.svc::after{
+  content:'';position:absolute;
+  bottom:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.5s ease
+}
+.svc:hover::after{transform:scaleX(1)}
+.svc:hover{background:var(--cream)}
+.svc-icon{
+  width:56px;height:56px;
+  background:var(--charcoal);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.8rem;
+  transition:background 0.3s
+}
+.svc:hover .svc-icon{background:var(--gold-dark)}
+.svc-n{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;font-weight:600;color:var(--charcoal);margin-bottom:0.8rem
+}
+.svc-d{font-size:0.82rem;line-height:1.8;color:var(--soft);font-weight:300}
+.svc-price{
+  margin-top:1.8rem;
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;color:var(--gold-dark);font-weight:600
+}
+.svc-price span{font-size:0.75rem;color:var(--muted);font-family:'Outfit',sans-serif;font-weight:300;letter-spacing:0.1em}
+
+/* ── PROCESS SECTION ── */
+.process-wrap{display:grid;grid-template-columns:1fr 1.8fr;gap:8vw;align-items:start}
+.process-steps{display:flex;flex-direction:column;gap:0;margin-top:3rem}
+.step{
+  display:flex;gap:1.8rem;align-items:flex-start;
+  padding:2rem 0;border-bottom:1px solid var(--border);
+  position:relative;transition:all 0.3s
+}
+.step:last-child{border-bottom:none}
+.step-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;font-weight:900;
+  color:var(--gold-pale);line-height:1;
+  min-width:60px;transition:color 0.3s
+}
+.step:hover .step-num{color:var(--gold-light)}
+.step-info-t{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:600;color:var(--cream);margin-bottom:0.4rem
+}
+.step-info-d{font-size:0.82rem;line-height:1.7;color:rgba(250,246,239,0.45);font-weight:300}
+.process-visual{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,150,58,0.2);
+  border-radius:4px;padding:3rem;
+  position:sticky;top:120px
+}
+.process-visual-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-style:italic;color:var(--gold-light);
+  margin-bottom:2rem;text-align:center
+}
+.hours-list{list-style:none;display:flex;flex-direction:column;gap:1rem}
+.hours-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.9rem 0;border-bottom:1px solid rgba(201,150,58,0.1)
+}
+.hours-item:last-child{border-bottom:none}
+.hours-day{font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(250,246,239,0.5);font-weight:300}
+.hours-time{font-size:0.88rem;color:var(--gold-light);font-weight:400}
+.hours-closed{color:rgba(250,246,239,0.25)}
+.open-now{
+  text-align:center;margin-top:2rem;padding:1rem;
+  background:rgba(201,150,58,0.1);border-radius:2px;
+  font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold-light)
+}
+
+/* ── TESTIMONIALS ── */
+.testi-wrap{max-width:1400px;margin:0 auto}
+.testi-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:5rem}
+.testi-rating-big{
+  display:flex;align-items:flex-end;gap:1.5rem
+}
+.testi-num-big{
+  font-family:'Playfair Display',serif;
+  font-size:6rem;font-weight:900;color:var(--gold);line-height:1
+}
+.testi-stars-big{color:var(--gold);font-size:2rem;letter-spacing:0.1rem;display:block;margin-bottom:0.5rem}
+.testi-count{font-size:0.8rem;color:var(--soft);letter-spacing:0.1em}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.testi-card{
+  background:var(--warm);
+  padding:3rem;border:1px solid var(--border);
+  transition:transform 0.3s,box-shadow 0.3s
+}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(201,150,58,0.1)}
+.testi-q{
+  font-size:3.5rem;font-family:'Playfair Display',serif;
+  color:var(--gold-pale);line-height:0.6;margin-bottom:1.5rem
+}
+.testi-stars{color:var(--gold);letter-spacing:0.1em;font-size:0.85rem;margin-bottom:1.2rem}
+.testi-text{
+  font-size:0.88rem;line-height:1.85;color:var(--mid);
+  font-style:italic;margin-bottom:2rem
+}
+.testi-author{
+  display:flex;align-items:center;gap:1rem
+}
+.testi-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--parchment);border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1rem;
+  color:var(--gold-dark);font-weight:700
+}
+.testi-name{font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--charcoal);font-weight:500}
+.testi-date{font-size:0.7rem;color:var(--muted);margin-top:0.1rem}
+
+/* ── ABOUT ── */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.about-img-box{position:relative}
+.about-svg-wrap{
+  background:var(--parchment);
+  border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+  position:relative
+}
+.about-svg-wrap::before{
+  content:'THE ROYAL SALOON';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(-30deg);
+  font-family:'Playfair Display',serif;
+  font-size:4.5rem;font-weight:900;
+  color:rgba(201,150,58,0.06);
+  white-space:nowrap;letter-spacing:0.05em;
+  pointer-events:none;z-index:0
+}
+.about-badge-box{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  width:110px;height:110px;border-radius:50%;
+  background:var(--charcoal);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid var(--gold);
+  box-shadow:0 10px 40px rgba(26,23,20,0.3)
+}
+.about-badge-n{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:900;color:var(--gold-light);line-height:1
+}
+.about-badge-l{font-size:0.5rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(250,246,239,0.4);margin-top:0.2rem}
+.about-feats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3.5rem}
+.about-feat{
+  padding:1.8rem;background:var(--cream);
+  border:1px solid var(--border);border-radius:2px
+}
+.about-feat-icon{font-size:1.6rem;margin-bottom:0.8rem}
+.about-feat-t{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:600;color:var(--charcoal);margin-bottom:0.4rem
+}
+.about-feat-d{font-size:0.78rem;line-height:1.65;color:var(--soft);font-weight:300}
+
+/* ── GALLERY STRIP ── */
+.gallery-strip{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:2px;background:var(--border)
+}
+.gallery-tile{
+  aspect-ratio:3/4;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--warm);
+  position:relative;cursor:pointer
+}
+.gallery-tile svg{width:80%;height:80%;transition:transform 0.5s ease;opacity:0.85}
+.gallery-tile:hover svg{transform:scale(1.06)}
+.gallery-tile::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(26,23,20,0.5) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.3s
+}
+.gallery-tile:hover::after{opacity:1}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:8vw;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:2.5rem}
+.contact-item{display:flex;gap:1.5rem;align-items:flex-start}
+.contact-icon-wrap{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--warm);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+  transition:background 0.3s
+}
+.contact-item:hover .contact-icon-wrap{background:var(--gold);border-color:var(--gold)}
+.contact-item-l{font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem}
+.contact-item-v{font-size:0.9rem;color:var(--charcoal);font-weight:400}
+.contact-item-v a{color:var(--charcoal);text-decoration:none;transition:color 0.2s}
+.contact-item-v a:hover{color:var(--gold-dark)}
+.cta-btns{display:flex;flex-direction:column;gap:0.8rem;margin-top:2rem}
+.whatsapp-btn{
+  display:flex;align-items:center;gap:1rem;
+  background:#25D366;color:white;
+  padding:1.1rem 2rem;border-radius:2px;
+  text-decoration:none;font-size:0.75rem;letter-spacing:0.18em;
+  text-transform:uppercase;font-weight:500;
+  transition:all 0.3s;justify-content:center
+}
+.whatsapp-btn:hover{background:#1da851;transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,211,102,0.3)}
+.call-btn{
+  display:flex;align-items:center;gap:1rem;
+  background:var(--charcoal);color:var(--cream);
+  padding:1.1rem 2rem;border-radius:2px;
+  text-decoration:none;font-size:0.75rem;letter-spacing:0.18em;
+  text-transform:uppercase;font-weight:500;
+  transition:all 0.3s;justify-content:center;
+  border:1.5px solid var(--charcoal)
+}
+.call-btn:hover{background:transparent;color:var(--charcoal);transform:translateY(-2px)}
+.map-box{
+  border-radius:4px;overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:0 30px 80px rgba(26,23,20,0.12)
+}
+.map-box iframe{width:100%;height:480px;border:none;display:block;filter:sepia(20%) contrast(0.95)}
+.map-footer{
+  padding:1.5rem 2rem;background:var(--warm);
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--border)
+}
+.map-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--charcoal)}
+.map-sub{font-size:0.7rem;color:var(--soft);letter-spacing:0.1em;margin-top:0.2rem}
+.map-link{
+  font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold-dark);text-decoration:none;
+  border-bottom:1px solid var(--gold-pale);padding-bottom:2px
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--charcoal);
+  border-top:1px solid rgba(201,150,58,0.2)
+}
+.footer-main{
+  padding:5rem 6vw;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:4rem
+}
+.footer-brand-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:700;color:var(--cream);
+  margin-bottom:1.2rem;letter-spacing:0.06em
+}
+.footer-brand-logo span{color:var(--gold)}
+.footer-brand-text{font-size:0.82rem;line-height:1.8;color:rgba(250,246,239,0.4);font-weight:300;max-width:260px}
+.footer-col-t{
+  font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.9rem}
+.footer-col ul a{
+  font-size:0.82rem;color:rgba(250,246,239,0.45);text-decoration:none;
+  transition:color 0.2s;font-weight:300
+}
+.footer-col ul a:hover{color:var(--gold-light)}
+.footer-bottom{
+  padding:1.5rem 6vw;
+  border-top:1px solid rgba(201,150,58,0.12);
+  display:flex;justify-content:space-between;align-items:center
+}
+.footer-copy{font-size:0.7rem;color:rgba(250,246,239,0.25);letter-spacing:0.1em}
+
+/* ── DIVIDER ── */
+.orn-div{
+  display:flex;align-items:center;gap:2rem;
+  padding:0 6vw;margin:0
+}
+.orn-line{flex:1;height:1px;background:var(--border)}
+.orn-sym{color:var(--gold);font-size:1rem;opacity:0.7}
+
+/* ── ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-40px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal-l.in{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(40px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal-r.in{opacity:1;transform:none}
+
+/* ── MOBILE ── */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-right{height:50vw;min-height:340px}
+  .nav-links{display:none}
+  .intro-split,.about-wrap,.process-wrap,.contact-grid{grid-template-columns:1fr}
+  .services-grid,.testi-grid{grid-template-columns:1fr 1fr}
+  .footer-main{grid-template-columns:1fr 1fr}
+  .gallery-strip{grid-template-columns:repeat(3,1fr)}
+  .testi-header{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .hero-left{padding:6rem 1.5rem 2rem}
+  .sec{padding:5rem 5vw}
+  .services-grid,.testi-grid,.footer-main,.intro-nums,.about-feats{grid-template-columns:1fr}
+  .gallery-strip{grid-template-columns:1fr 1fr}
+  .hero-stats-bar{gap:1rem;padding:1.2rem}
+  .hero-stat-n{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="nav">
+  <a class="nav-logo" href="#">The <span>Royal</span> Saloon</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Hours</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Est. Classic Grooming</div>
+    <h1 class="hero-h1">The<br>Royal<br><em>Saloon</em></h1>
+    <p class="hero-sub">Premium barbers where every cut is an act of craft. Walk in as you are. Leave as you should be — sharp, confident, regal.</p>
+    <div class="hero-btns">
+      <a href="https://maps.app.goo.gl/8C58Bgtd3gU7xKtd9" target="_blank" class="btn-solid">Get Directions</a>
+      <a href="tel:07773911750" class="btn-outline">Call to Book</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- SVG BARBER SHOP FRONT / SCENE -->
+    <svg class="svg-scene" viewBox="0 0 520 560" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sky background -->
+      <rect width="520" height="560" fill="#F3EDE0"/>
+      <!-- Ground -->
+      <rect x="0" y="430" width="520" height="130" fill="#E8DDD0"/>
+      <!-- Pavement tiles -->
+      <rect x="0" y="430" width="520" height="8" fill="#DDD0BC"/>
+      <line x1="65" y1="438" x2="65" y2="560" stroke="#D5C9B5" stroke-width="1.5"/>
+      <line x1="130" y1="438" x2="130" y2="560" stroke="#D5C9B5" stroke-width="1.5"/>
+      <line x1="195" y1="438" x2="195" y2="560" stroke="#D5C9B5" stroke-width="1.5"/>
+      <line x1="260" y1="438" x2="260" y2="560" stroke="#D5C9B5" stroke-width="1.5"/>
+      <line x1="325" y1="438" x2="325" y2="560" stroke="#D5C9B5" stroke-width="1.5"/>
+      <line x1="390" y1="438" x2="390" y2="560" stroke="#D5C9B5" stroke-width="1.5"/>
+      <line x1="455" y1="438" x2="455" y2="560" stroke="#D5C9B5" stroke-width="1.5"/>
+
+      <!-- ─── BUILDING BODY ─── -->
+      <rect x="50" y="100" width="420" height="340" fill="#FAF6EF" rx="2"/>
+      <!-- Brick texture lines -->
+      <g stroke="#EDE3D0" stroke-width="0.8" opacity="0.6">
+        <line x1="50" y1="130" x2="470" y2="130"/>
+        <line x1="50" y1="158" x2="470" y2="158"/>
+        <line x1="50" y1="186" x2="470" y2="186"/>
+        <line x1="50" y1="214" x2="470" y2="214"/>
+        <line x1="50" y1="242" x2="470" y2="242"/>
+        <line x1="50" y1="270" x2="470" y2="270"/>
+        <line x1="50" y1="298" x2="470" y2="298"/>
+        <line x1="50" y1="326" x2="470" y2="326"/>
+        <line x1="50" y1="354" x2="470" y2="354"/>
+        <line x1="50" y1="382" x2="470" y2="382"/>
+        <line x1="50" y1="410" x2="470" y2="410"/>
+      </g>
+
+      <!-- ─── ROOF / CORNICE ─── -->
+      <rect x="30" y="82" width="460" height="28" fill="#C9963A" rx="1"/>
+      <rect x="38" y="88" width="444" height="14" fill="#A07830" rx="1"/>
+      <!-- Cornice decorations -->
+      <rect x="30" y="78" width="460" height="6" fill="#E8BF78" rx="1"/>
+      <!-- Dentils -->
+      <g fill="#9A6E20">
+        <rect x="50" y="82" width="8" height="14" rx="1"/>
+        <rect x="70" y="82" width="8" height="14" rx="1"/>
+        <rect x="90" y="82" width="8" height="14" rx="1"/>
+        <rect x="110" y="82" width="8" height="14" rx="1"/>
+        <rect x="130" y="82" width="8" height="14" rx="1"/>
+        <rect x="150" y="82" width="8" height="14" rx="1"/>
+        <rect x="170" y="82" width="8" height="14" rx="1"/>
+        <rect x="190" y="82" width="8" height="14" rx="1"/>
+        <rect x="210" y="82" width="8" height="14" rx="1"/>
+        <rect x="230" y="82" width="8" height="14" rx="1"/>
+        <rect x="250" y="82" width="8" height="14" rx="1"/>
+        <rect x="270" y="82" width="8" height="14" rx="1"/>
+        <rect x="290" y="82" width="8" height="14" rx="1"/>
+        <rect x="310" y="82" width="8" height="14" rx="1"/>
+        <rect x="330" y="82" width="8" height="14" rx="1"/>
+        <rect x="350" y="82" width="8" height="14" rx="1"/>
+        <rect x="370" y="82" width="8" height="14" rx="1"/>
+        <rect x="390" y="82" width="8" height="14" rx="1"/>
+        <rect x="410" y="82" width="8" height="14" rx="1"/>
+        <rect x="430" y="82" width="8" height="14" rx="1"/>
+        <rect x="450" y="82" width="8" height="14" rx="1"/>
+      </g>
+
+      <!-- ─── SIGNBOARD ─── -->
+      <rect x="80" y="115" width="360" height="62" fill="#1A1714" rx="2"/>
+      <rect x="84" y="119" width="352" height="54" fill="#1A1714" rx="1" stroke="#C9963A" stroke-width="1.5"/>
+      <!-- Sign text -->
+      <text x="260" y="143" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#C9963A" letter-spacing="5" font-weight="bold">THE ROYAL SALOON</text>
+      <text x="260" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" fill="rgba(232,191,120,0.7)" letter-spacing="4" font-style="italic">Premium Barbers</text>
+      <!-- Sign corner ornaments -->
+      <text x="96" y="147" text-anchor="middle" font-family="serif" font-size="14" fill="#C9963A" opacity="0.6">✦</text>
+      <text x="424" y="147" text-anchor="middle" font-family="serif" font-size="14" fill="#C9963A" opacity="0.6">✦</text>
+
+      <!-- ─── AWNING ─── -->
+      <path d="M50 180 Q50 202 65 202 L455 202 Q470 202 470 180 L470 180 Z" fill="#1A1714"/>
+      <path d="M50 182 L470 182" stroke="#C9963A" stroke-width="2"/>
+      <!-- Awning stripes -->
+      <g fill="#C9963A" opacity="0.2">
+        <path d="M70 182 L80 202 L70 202 Z"/>
+        <path d="M100 182 L120 202 L100 202 Z"/>
+        <path d="M140 182 L160 202 L140 202 Z"/>
+        <path d="M180 182 L200 202 L180 202 Z"/>
+        <path d="M220 182 L240 202 L220 202 Z"/>
+        <path d="M260 182 L280 202 L260 202 Z"/>
+        <path d="M300 182 L320 202 L300 202 Z"/>
+        <path d="M340 182 L360 202 L340 202 Z"/>
+        <path d="M380 182 L400 202 L380 202 Z"/>
+        <path d="M420 182 L440 202 L420 202 Z"/>
+        <path d="M450 182 L470 202 L450 202 Z"/>
+      </g>
+      <!-- Awning fringe -->
+      <g fill="#C9963A">
+        <circle cx="60" cy="203" r="3"/>
+        <circle cx="78" cy="205" r="3"/>
+        <circle cx="96" cy="203" r="3"/>
+        <circle cx="114" cy="205" r="3"/>
+        <circle cx="132" cy="203" r="3"/>
+        <circle cx="150" cy="205" r="3"/>
+        <circle cx="168" cy="203" r="3"/>
+        <circle cx="186" cy="205" r="3"/>
+        <circle cx="204" cy="203" r="3"/>
+        <circle cx="222" cy="205" r="3"/>
+        <circle cx="240" cy="203" r="3"/>
+        <circle cx="258" cy="205" r="3"/>
+        <circle cx="276" cy="203" r="3"/>
+        <circle cx="294" cy="205" r="3"/>
+        <circle cx="312" cy="203" r="3"/>
+        <circle cx="330" cy="205" r="3"/>
+        <circle cx="348" cy="203" r="3"/>
+        <circle cx="366" cy="205" r="3"/>
+        <circle cx="384" cy="203" r="3"/>
+        <circle cx="402" cy="205" r="3"/>
+        <circle cx="420" cy="203" r="3"/>
+        <circle cx="438" cy="205" r="3"/>
+        <circle cx="456" cy="203" r="3"/>
+      </g>
+
+      <!-- ─── LEFT WINDOW ─── -->
+      <rect x="70" y="218" width="130" height="110" fill="#D6EAF8" rx="2" stroke="#C9963A" stroke-width="2"/>
+      <rect x="74" y="222" width="122" height="102" fill="#E8F4FC" rx="1" stroke="#A07830" stroke-width="1"/>
+      <!-- Window cross -->
+      <line x1="135" y1="222" x2="135" y2="324" stroke="#A07830" stroke-width="2"/>
+      <line x1="74" y1="273" x2="196" y2="273" stroke="#A07830" stroke-width="2"/>
+      <!-- Window reflection -->
+      <path d="M80 228 Q96 232 100 252" stroke="white" stroke-width="1.5" fill="none" opacity="0.6"/>
+      <!-- Inside scene visible through window -->
+      <g clip-path="url(#winL)">
+        <rect x="74" y="222" width="122" height="102" fill="rgba(214,234,248,0.3)"/>
+        <!-- Mirror inside -->
+        <rect x="90" y="228" width="40" height="62" fill="rgba(200,220,235,0.5)" stroke="#A07830" stroke-width="1" rx="1"/>
+        <!-- Barber chair suggestion -->
+        <ellipse cx="160" cy="310" rx="18" ry="8" fill="#8B6914" opacity="0.4"/>
+        <rect x="150" y="278" width="20" height="32" fill="#8B6914" opacity="0.3" rx="1"/>
+      </g>
+      <clipPath id="winL"><rect x="74" y="222" width="122" height="102" rx="1"/></clipPath>
+      <!-- Window sill -->
+      <rect x="66" y="328" width="138" height="8" fill="#C9963A" rx="1"/>
+
+      <!-- ─── DOOR ─── -->
+      <rect x="210" y="220" width="100" height="218" fill="#2C2520" rx="2" stroke="#C9963A" stroke-width="2"/>
+      <rect x="216" y="226" width="88" height="206" fill="#1A1714" rx="1"/>
+      <!-- Door panels -->
+      <rect x="222" y="232" width="36" height="50" fill="#2C2520" rx="1" stroke="#4A3828" stroke-width="1"/>
+      <rect x="264" y="232" width="34" height="50" fill="#2C2520" rx="1" stroke="#4A3828" stroke-width="1"/>
+      <rect x="222" y="290" width="36" height="50" fill="#2C2520" rx="1" stroke="#4A3828" stroke-width="1"/>
+      <rect x="264" y="290" width="34" height="50" fill="#2C2520" rx="1" stroke="#4A3828" stroke-width="1"/>
+      <!-- Door glass -->
+      <rect x="222" y="349" width="76" height="76" fill="#5DADE2" rx="1" opacity="0.3" stroke="#4A3828" stroke-width="1"/>
+      <!-- Door handle -->
+      <rect x="253" y="426" width="14" height="5" fill="#C9963A" rx="2"/>
+      <circle cx="254" cy="435" r="3" fill="#C9963A"/>
+      <!-- Door arch top -->
+      <path d="M210 220 Q260 200 310 220" fill="#1A1714" stroke="#C9963A" stroke-width="1.5"/>
+      <!-- Door step -->
+      <rect x="200" y="436" width="120" height="6" fill="#C9963A" rx="1"/>
+      <rect x="196" y="440" width="128" height="8" fill="#A07830" rx="1"/>
+
+      <!-- ─── RIGHT WINDOW ─── -->
+      <rect x="320" y="218" width="130" height="110" fill="#D6EAF8" rx="2" stroke="#C9963A" stroke-width="2"/>
+      <rect x="324" y="222" width="122" height="102" fill="#E8F4FC" rx="1" stroke="#A07830" stroke-width="1"/>
+      <line x1="385" y1="222" x2="385" y2="324" stroke="#A07830" stroke-width="2"/>
+      <line x1="324" y1="273" x2="446" y2="273" stroke="#A07830" stroke-width="2"/>
+      <path d="M330 228 Q346 232 350 252" stroke="white" stroke-width="1.5" fill="none" opacity="0.6"/>
+      <g clip-path="url(#winR)">
+        <rect x="324" y="222" width="122" height="102" fill="rgba(214,234,248,0.3)"/>
+        <rect x="340" y="228" width="40" height="62" fill="rgba(200,220,235,0.5)" stroke="#A07830" stroke-width="1" rx="1"/>
+        <ellipse cx="405" cy="310" rx="18" ry="8" fill="#8B6914" opacity="0.4"/>
+        <rect x="395" y="278" width="20" height="32" fill="#8B6914" opacity="0.3" rx="1"/>
+      </g>
+      <clipPath id="winR"><rect x="324" y="222" width="122" height="102" rx="1"/></clipPath>
+      <rect x="316" y="328" width="138" height="8" fill="#C9963A" rx="1"/>
+
+      <!-- ─── BARBER POLE (LEFT) ─── -->
+      <rect x="56" y="200" width="16" height="240" fill="#F0F0F0" rx="3" stroke="#DDD" stroke-width="1"/>
+      <!-- Pole spiral red -->
+      <path d="M56 210 Q72 220 56 234 Q72 248 56 262 Q72 276 56 290 Q72 304 56 318 Q72 332 56 346 Q72 360 56 374 Q72 388 56 400" stroke="#C0392B" stroke-width="5" fill="none"/>
+      <!-- Pole spiral blue -->
+      <path d="M72 206 Q56 220 72 234 Q56 248 72 262 Q56 276 72 290 Q56 304 72 318 Q56 332 72 346 Q56 360 72 374 Q56 388 72 400" stroke="#2980B9" stroke-width="4" fill="none"/>
+      <!-- Pole cap top -->
+      <ellipse cx="64" cy="200" rx="12" ry="6" fill="#C9963A"/>
+      <ellipse cx="64" cy="197" rx="10" ry="5" fill="#E8BF78"/>
+      <!-- Pole ball finial -->
+      <circle cx="64" cy="192" r="8" fill="#C9963A"/>
+      <circle cx="64" cy="190" r="5" fill="#E8BF78"/>
+      <!-- Pole base -->
+      <rect x="52" y="436" width="24" height="10" fill="#C9963A" rx="2"/>
+
+      <!-- ─── BARBER POLE (RIGHT) ─── -->
+      <rect x="448" y="200" width="16" height="240" fill="#F0F0F0" rx="3" stroke="#DDD" stroke-width="1"/>
+      <path d="M448 210 Q464 220 448 234 Q464 248 448 262 Q464 276 448 290 Q464 304 448 318 Q464 332 448 346 Q464 360 448 374 Q464 388 448 400" stroke="#C0392B" stroke-width="5" fill="none"/>
+      <path d="M464 206 Q448 220 464 234 Q448 248 464 262 Q448 276 464 290 Q448 304 464 318 Q448 332 464 346 Q448 360 464 374 Q448 388 464 400" stroke="#2980B9" stroke-width="4" fill="none"/>
+      <ellipse cx="456" cy="200" rx="12" ry="6" fill="#C9963A"/>
+      <ellipse cx="456" cy="197" rx="10" ry="5" fill="#E8BF78"/>
+      <circle cx="456" cy="192" r="8" fill="#C9963A"/>
+      <circle cx="456" cy="190" r="5" fill="#E8BF78"/>
+      <rect x="444" y="436" width="24" height="10" fill="#C9963A" rx="2"/>
+
+      <!-- ─── FLOWER POTS ─── -->
+      <!-- Left pot -->
+      <rect x="80" y="415" width="28" height="20" fill="#C9963A" rx="2 2 0 0"/>
+      <rect x="76" y="432" width="36" height="6" fill="#A07830" rx="1"/>
+      <ellipse cx="94" cy="415" rx="14" ry="5" fill="#A07830"/>
+      <!-- Plant leaves -->
+      <ellipse cx="86" cy="400" rx="8" ry="14" fill="#27AE60" transform="rotate(-20,86,400)"/>
+      <ellipse cx="102" cy="398" rx="8" ry="14" fill="#2ECC71" transform="rotate(20,102,398)"/>
+      <ellipse cx="94" cy="394" rx="6" ry="12" fill="#27AE60"/>
+      <!-- Right pot -->
+      <rect x="412" y="415" width="28" height="20" fill="#C9963A" rx="2 2 0 0"/>
+      <rect x="408" y="432" width="36" height="6" fill="#A07830" rx="1"/>
+      <ellipse cx="426" cy="415" rx="14" ry="5" fill="#A07830"/>
+      <ellipse cx="418" cy="400" rx="8" ry="14" fill="#27AE60" transform="rotate(-20,418,400)"/>
+      <ellipse cx="434" cy="398" rx="8" ry="14" fill="#2ECC71" transform="rotate(20,434,398)"/>
+      <ellipse cx="426" cy="394" rx="6" ry="12" fill="#27AE60"/>
+
+      <!-- ─── OPEN SIGN ─── -->
+      <rect x="228" y="356" width="64" height="26" fill="#27AE60" rx="2"/>
+      <text x="260" y="373" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="white" letter-spacing="3" font-weight="bold">OPEN</text>
+
+      <!-- ─── STARS / RATING ─── -->
+      <text x="260" y="490" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#C9963A" letter-spacing="6">★★★★★</text>
+      <text x="260" y="510" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#9A8C7A" letter-spacing="3">PREMIUM BARBERS</text>
+
+      <!-- ─── SHADOW ─── -->
+      <ellipse cx="260" cy="442" rx="200" ry="8" fill="rgba(26,23,20,0.08)"/>
+    </svg>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="hero-stats-bar" style="grid-column:1/-1">
+    <div class="hero-stat">
+      <div class="hero-stat-n">5.0★</div>
+      <div class="hero-stat-l">Google Rating</div>
+    </div>
+    <div class="hero-stat-div"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-n">10+</div>
+      <div class="hero-stat-l">Years Experience</div>
+    </div>
+    <div class="hero-stat-div"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-n">2000+</div>
+      <div class="hero-stat-l">Happy Clients</div>
+    </div>
+    <div class="hero-stat-div"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-n">6</div>
+      <div class="hero-stat-l">Signature Services</div>
+    </div>
+    <div class="hero-stat-div"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-n">07773</div>
+      <div class="hero-stat-l"><a href="tel:07773911750" style="color:inherit;text-decoration:none">911 750</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">Classic Cuts</span>
+    <span class="marquee-item">Hot Towel Shave</span>
+    <span class="marquee-item">Beard Sculpting</span>
+    <span class="marquee-item">Skin Fades</span>
+    <span class="marquee-item">Premium Grooming</span>
+    <span class="marquee-item">The Royal Saloon</span>
+    <span class="marquee-item">Traditional Barbers</span>
+    <span class="marquee-item">Walk-ins Welcome</span>
+    <span class="marquee-item">Classic Cuts</span>
+    <span class="marquee-item">Hot Towel Shave</span>
+    <span class="marquee-item">Beard Sculpting</span>
+    <span class="marquee-item">Skin Fades</span>
+    <span class="marquee-item">Premium Grooming</span>
+    <span class="marquee-item">The Royal Saloon</span>
+    <span class="marquee-item">Traditional Barbers</span>
+    <span class="marquee-item">Walk-ins Welcome</span>
+  </div>
+</div>
+
+<!-- ══════════ INTRO ══════════ -->
+<section class="sec reveal" id="about">
+  <div class="intro-split">
+    <div class="intro-left reveal-l">
+      <div class="sec-label">Who We Are</div>
+      <h2 class="sec-h2">More Than a<br><em>Haircut.</em></h2>
+      <p class="sec-body">At The Royal Saloon, we believe great grooming is an experience — not a transaction. From the moment you walk through our door, every detail is considered. The chair, the cut, the conversation.</p>
+      <div class="intro-nums">
+        <div class="intro-num">
+          <div class="intro-num-n">10+</div>
+          <div class="intro-num-l">Years of Craft</div>
+        </div>
+        <div class="intro-num">
+          <div class="intro-num-n">2K+</div>
+          <div class="intro-num-l">Satisfied Clients</div>
+        </div>
+        <div class="intro-num">
+          <div class="intro-num-n">6</div>
+          <div class="intro-num-l">Core Services</div>
+        </div>
+        <div class="intro-num">
+          <div class="intro-num-n">5★</div>
+          <div class="intro-num-l">Average Rating</div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-right reveal-r">
+      <div class="intro-quote">
+        A great barber doesn't just cut hair — they listen, they understand, and they deliver something that makes you feel like yourself, only sharper.
+      </div>
+      <div class="intro-attr">— The Royal Saloon Philosophy</div>
+      <div style="padding:0 3rem 3rem;display:flex;gap:1rem">
+        <a href="https://maps.app.goo.gl/8C58Bgtd3gU7xKtd9" target="_blank" class="btn-solid" style="flex:1;text-align:center">Find Us</a>
+        <a href="tel:07773911750" class="btn-outline" style="flex:1;text-align:center">07773 911750</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="orn-div"><div class="orn-line"></div><div class="orn-sym">✦</div><div class="orn-line"></div></div>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="sec sec-alt" id="services">
+  <div class="services-heading reveal">
+    <div class="sec-label" style="justify-content:center">What We Offer</div>
+    <h2 class="sec-h2" style="text-align:center">Signature <em>Services</em></h2>
+    <p style="text-align:center;font-size:0.9rem;color:var(--soft);font-weight:300;max-width:500px;margin:1rem auto 0;line-height:1.8">Every service is delivered with precision, care, and a commitment to making you look your absolute best.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="svc">
+      <div class="svc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9963A" stroke-width="2">
+          <path d="M6 3v10a6 6 0 0 0 12 0V3"/>
+          <path d="M3 6h18"/>
+        </svg>
+      </div>
+      <div class="svc-n">Classic Cut</div>
+      <div class="svc-d">Timeless precision cut tailored to your face shape and style. Includes wash, cut, and styled finish with premium product.</div>
+      <div class="svc-price">From £15 <span>/ per session</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9963A" stroke-width="2">
+          <circle cx="12" cy="8" r="5"/>
+          <path d="M12 13v8M9 18h6"/>
+        </svg>
+      </div>
+      <div class="svc-n">Beard Trim & Shape</div>
+      <div class="svc-d">Expert sculpting and shaping of your beard to define your jawline and achieve a sharp, refined look that frames your face.</div>
+      <div class="svc-price">From £10 <span>/ per session</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9963A" stroke-width="2">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+          <path d="M12 8v8M8 12h8"/>
+        </svg>
+      </div>
+      <div class="svc-n">Cut & Beard Combo</div>
+      <div class="svc-d">The complete transformation. Precision haircut paired with expert beard shaping for the fully groomed, polished look.</div>
+      <div class="svc-price">From £22 <span>/ per session</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9963A" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="svc-n">Hot Towel Shave</div>
+      <div class="svc-d">A classic straight-razor shave with hot towel preparation and cooling balm finish. The most refined grooming ritual there is.</div>
+      <div class="svc-price">From £18 <span>/ per session</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9963A" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div class="svc-n">Kids Cut</div>
+      <div class="svc-d">Patient, friendly haircuts for young gentlemen. We make sure every kid leaves smiling and looking sharp for school or any occasion.</div>
+      <div class="svc-price">From £10 <span>/ per session</span></div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9963A" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+      <div class="svc-n">Fade & Design</div>
+      <div class="svc-d">Sharp skin fades, high fades, and custom line-up designs. Bold modern looks crafted with precision by our skilled barbers.</div>
+      <div class="svc-price">From £18 <span>/ per session</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GALLERY STRIP ══════════ -->
+<div class="gallery-strip">
+  <!-- 5 illustrative SVG panels -->
+  <div class="gallery-tile">
+    <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="160" height="200" fill="#F3EDE0"/>
+      <!-- Barber chair -->
+      <rect x="45" y="100" width="70" height="60" fill="#8B6914" rx="4"/>
+      <rect x="55" y="80" width="50" height="40" fill="#A07830" rx="4"/>
+      <rect x="60" y="70" width="40" height="20" fill="#C9963A" rx="3"/>
+      <rect x="35" y="140" width="10" height="40" fill="#5C4010" rx="2"/>
+      <rect x="115" y="140" width="10" height="40" fill="#5C4010" rx="2"/>
+      <rect x="30" y="178" width="100" height="8" fill="#C9963A" rx="2"/>
+      <rect x="45" y="120" width="12" height="30" fill="#A07830" rx="2"/>
+      <rect x="103" y="120" width="12" height="30" fill="#A07830" rx="2"/>
+      <!-- Person silhouette -->
+      <ellipse cx="80" cy="68" rx="16" ry="18" fill="#2C2520"/>
+      <rect x="62" y="82" width="36" height="18" fill="#2C2520" rx="2"/>
+      <text x="80" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#C9963A" letter-spacing="2">CHAIR</text>
+    </svg>
+  </div>
+  <div class="gallery-tile" style="background:var(--parchment)">
+    <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="160" height="200" fill="#EDE3D0"/>
+      <!-- Scissors -->
+      <line x1="50" y1="60" x2="110" y2="140" stroke="#1A1714" stroke-width="4" stroke-linecap="round"/>
+      <line x1="110" y1="60" x2="50" y2="140" stroke="#1A1714" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="50" cy="60" r="12" fill="none" stroke="#C9963A" stroke-width="3"/>
+      <circle cx="110" cy="60" r="12" fill="none" stroke="#C9963A" stroke-width="3"/>
+      <circle cx="80" cy="100" r="6" fill="#C9963A"/>
+      <!-- Comb -->
+      <rect x="60" y="155" width="40" height="10" fill="#2C2520" rx="2"/>
+      <g fill="#2C2520">
+        <rect x="62" y="155" width="3" height="16" rx="1"/>
+        <rect x="68" y="155" width="3" height="14" rx="1"/>
+        <rect x="74" y="155" width="3" height="16" rx="1"/>
+        <rect x="80" y="155" width="3" height="14" rx="1"/>
+        <rect x="86" y="155" width="3" height="16" rx="1"/>
+        <rect x="92" y="155" width="3" height="14" rx="1"/>
+      </g>
+      <text x="80" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#C9963A" letter-spacing="2">CRAFT</text>
+    </svg>
+  </div>
+  <div class="gallery-tile" style="background:#1A1714">
+    <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="160" height="200" fill="#1A1714"/>
+      <!-- Barber pole -->
+      <rect x="65" y="30" width="30" height="140" fill="#F0F0F0" rx="4"/>
+      <path d="M65 40 Q95 52 65 68 Q95 84 65 100 Q95 116 65 132 Q95 148 65 164" stroke="#C0392B" stroke-width="8" fill="none"/>
+      <path d="M95 36 Q65 52 95 68 Q65 84 95 100 Q65 116 95 132 Q65 148 95 164" stroke="#2980B9" stroke-width="7" fill="none"/>
+      <ellipse cx="80" cy="30" rx="18" ry="8" fill="#C9963A"/>
+      <circle cx="80" cy="22" r="10" fill="#C9963A"/>
+      <ellipse cx="80" cy="170" rx="18" ry="8" fill="#C9963A"/>
+      <text x="80" y="195" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#C9963A" letter-spacing="2">ROYAL</text>
+    </svg>
+  </div>
+  <div class="gallery-tile">
+    <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="160" height="200" fill="#FAF6EF"/>
+      <!-- Razor / straight razor -->
+      <rect x="50" y="70" width="60" height="12" fill="#2C2520" rx="2"/>
+      <path d="M110 70 L140 76 L110 82 Z" fill="#C9963A"/>
+      <rect x="48" y="68" width="10" height="16" fill="#8B6914" rx="1"/>
+      <!-- Shaving bowl -->
+      <ellipse cx="80" cy="140" rx="35" ry="12" fill="#E8BF78" stroke="#C9963A" stroke-width="2"/>
+      <ellipse cx="80" cy="136" rx="30" ry="10" fill="white" opacity="0.8"/>
+      <ellipse cx="80" cy="134" rx="25" ry="7" fill="#F5F5F5"/>
+      <!-- Brush -->
+      <rect x="74" y="90" width="12" height="35" fill="#2C2520" rx="2"/>
+      <ellipse cx="80" cy="88" rx="12" ry="16" fill="#8B6914"/>
+      <ellipse cx="80" cy="80" rx="9" ry="12" fill="#DDD"/>
+      <text x="80" y="28" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#C9963A" letter-spacing="2">SHAVE</text>
+    </svg>
+  </div>
+  <div class="gallery-tile" style="background:var(--warm)">
+    <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="160" height="200" fill="#F3EDE0"/>
+      <!-- Crown -->
+      <path d="M40 120 L40 80 L60 100 L80 60 L100 100 L120 80 L120 120 Z" fill="#C9963A"/>
+      <path d="M38 120 L122 120 L118 135 L42 135 Z" fill="#A07830"/>
+      <circle cx="80" cy="60" r="8" fill="#E8BF78"/>
+      <circle cx="40" cy="80" r="6" fill="#E8BF78"/>
+      <circle cx="120" cy="80" r="6" fill="#E8BF78"/>
+      <g fill="#1A1714">
+        <rect x="52" y="123" width="6" height="9" rx="1"/>
+        <rect x="64" y="123" width="6" height="9" rx="1"/>
+        <rect x="76" y="123" width="6" height="9" rx="1"/>
+        <rect x="88" y="123" width="6" height="9" rx="1"/>
+        <rect x="100" y="123" width="6" height="9" rx="1"/>
+      </g>
+      <text x="80" y="165" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#C9963A" letter-spacing="1" font-style="italic">Royal</text>
+      <text x="80" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#9A8C7A" letter-spacing="3">PREMIUM</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ══════════ PROCESS / HOURS ══════════ -->
+<section class="sec sec-dark" id="process">
+  <div class="process-wrap">
+    <div class="reveal-l">
+      <div class="sec-label" style="color:var(--gold)">Your Visit</div>
+      <h2 class="sec-h2 sec-h2-light">What to<br><em>Expect</em></h2>
+      <p class="sec-body sec-body-light">Every visit to The Royal Saloon follows the same standard of care and attention to detail.</p>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-info-t">Walk In or Call Ahead</div>
+            <div class="step-info-d">No app needed. Call us on 07773 911 750 or simply walk through the door. We welcome both appointments and walk-ins.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-info-t">Consultation</div>
+            <div class="step-info-d">Your barber will take the time to understand exactly what you want — your style, your face shape, your preferences.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-info-t">The Royal Treatment</div>
+            <div class="step-info-d">Sit back and enjoy the craft. Premium products, skilled hands, and a relaxed atmosphere — every single time.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <div class="step-info-t">Leave Looking Regal</div>
+            <div class="step-info-d">Walk out sharp, confident, and ready. That's the Royal Saloon guarantee.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="process-visual reveal-r">
+      <div class="process-visual-title">Opening Hours</div>
+      <ul class="hours-list">
+        <li class="hours-item">
+          <span class="hours-day">Monday</span>
+          <span class="hours-time">9:00 AM – 7:00 PM</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Tuesday</span>
+          <span class="hours-time">9:00 AM – 7:00 PM</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Wednesday</span>
+          <span class="hours-time">9:00 AM – 7:00 PM</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Thursday</span>
+          <span class="hours-time">9:00 AM – 7:00 PM</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Friday</span>
+          <span class="hours-time">9:00 AM – 7:00 PM</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time">9:00 AM – 6:00 PM</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-time hours-closed">10:00 AM – 4:00 PM</span>
+        </li>
+      </ul>
+      <div class="open-now">✦ &nbsp;Walk-ins Always Welcome&nbsp; ✦</div>
+      <div style="margin-top:2rem;display:flex;flex-direction:column;gap:0.8rem">
+        <a href="https://wa.me/447773911750?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20at%20The%20Royal%20Saloon" target="_blank" class="whatsapp-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Message on WhatsApp
+        </a>
+        <a href="tel:07773911750" class="call-btn" style="background:transparent;color:var(--cream);border-color:rgba(201,150,58,0.4)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+          Call: 07773 911 750
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="sec sec-parchment" id="reviews">
+  <div class="testi-wrap">
+    <div class="testi-header reveal">
+      <div>
+        <div class="sec-label">Client Reviews</div>
+        <h2 class="sec-h2">What Our<br><em>Clients Say</em></h2>
+        <p class="sec-body">Don't take our word for it — hear from the people who sit in our chairs.</p>
+      </div>
+      <div class="testi-rating-big">
+        <div class="testi-num-big">5.0</div>
+        <div>
+          <span class="testi-stars-big">★★★★★</span>
+          <div class="testi-count">Based on Google Reviews</div>
+          <div class="testi-count" style="margin-top:0.3rem;color:var(--gold-dark)">The Royal Saloon</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-q">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Best barbershop I've been to in years. The attention to detail is incredible — they actually listen to what you want and deliver something even better. Won't go anywhere else now.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">J</div>
+          <div>
+            <div class="testi-name">James H.</div>
+            <div class="testi-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-q">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Always leave looking absolutely sharp. The hot towel shave is something else — genuinely relaxing and the finish is immaculate. These lads know their craft inside out.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Marcus T.</div>
+            <div class="testi-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-q">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Took my son in for his first proper barber experience and the whole team made him feel so comfortable. Brilliant cut, friendly atmosphere, fair prices. Highly recommended.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">D</div>
+          <div>
+            <div class="testi-name">David P.</div>
+            <div class="testi-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT / FEATURES ══════════ -->
+<section class="sec" id="features">
+  <div class="about-wrap">
+    <div class="about-img-box reveal-l">
+      <div class="about-svg-wrap">
+        <!-- Interior barber shop SVG illustration -->
+        <svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;position:relative;z-index:1">
+          <rect width="480" height="400" fill="#FAF6EF"/>
+          <!-- Floor -->
+          <rect x="0" y="300" width="480" height="100" fill="#E8DDD0"/>
+          <!-- Floor tiles -->
+          <g stroke="#DDD0BC" stroke-width="1" opacity="0.5">
+            <line x1="0" y1="330" x2="480" y2="330"/>
+            <line x1="0" y1="360" x2="480" y2="360"/>
+            <line x1="60" y1="300" x2="60" y2="400"/>
+            <line x1="120" y1="300" x2="120" y2="400"/>
+            <line x1="180" y1="300" x2="180" y2="400"/>
+            <line x1="240" y1="300" x2="240" y2="400"/>
+            <line x1="300" y1="300" x2="300" y2="400"/>
+            <line x1="360" y1="300" x2="360" y2="400"/>
+            <line x1="420" y1="300" x2="420" y2="400"/>
+          </g>
+          <!-- Back wall -->
+          <rect x="0" y="0" width="480" height="300" fill="#F5F0E8"/>
+          <!-- Wainscoting -->
+          <rect x="0" y="220" width="480" height="80" fill="#EDE3D0"/>
+          <rect x="0" y="218" width="480" height="4" fill="#C9963A" opacity="0.6"/>
+          <!-- Large mirrors -->
+          <rect x="20" y="20" width="140" height="200" fill="#D6EAF8" rx="4" stroke="#C9963A" stroke-width="3"/>
+          <rect x="28" y="28" width="124" height="184" fill="#E8F4FC" rx="2" stroke="#A07830" stroke-width="1.5"/>
+          <!-- Mirror frame decorations -->
+          <rect x="20" y="20" width="140" height="8" fill="#C9963A" rx="2"/>
+          <rect x="20" y="212" width="140" height="8" fill="#C9963A" rx="2"/>
+          <rect x="24" y="28" width="6" height="184" fill="#A07830" opacity="0.5"/>
+          <rect x="150" y="28" width="6" height="184" fill="#A07830" opacity="0.5"/>
+          <!-- Mirror reflection effect -->
+          <path d="M35 35 Q80 45 90 80" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+
+          <!-- Second mirror -->
+          <rect x="170" y="20" width="140" height="200" fill="#D6EAF8" rx="4" stroke="#C9963A" stroke-width="3"/>
+          <rect x="178" y="28" width="124" height="184" fill="#E8F4FC" rx="2" stroke="#A07830" stroke-width="1.5"/>
+          <rect x="170" y="20" width="140" height="8" fill="#C9963A" rx="2"/>
+          <rect x="170" y="212" width="140" height="8" fill="#C9963A" rx="2"/>
+          <path d="M185 35 Q230 45 240 80" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+
+          <!-- Third mirror -->
+          <rect x="320" y="20" width="140" height="200" fill="#D6EAF8" rx="4" stroke="#C9963A" stroke-width="3"/>
+          <rect x="328" y="28" width="124" height="184" fill="#E8F4FC" rx="2" stroke="#A07830" stroke-width="1.5"/>
+          <rect x="320" y="20" width="140" height="8" fill="#C9963A" rx="2"/>
+          <rect x="320" y="212" width="140" height="8" fill="#C9963A" rx="2"/>
+          <path d="M335 35 Q380 45 390 80" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+
+          <!-- Barber chair 1 -->
+          <rect x="35" y="250" width="110" height="50" fill="#8B6914" rx="4"/>
+          <rect x="45" y="220" width="90" height="40" fill="#A07830" rx="4"/>
+          <rect x="50" y="210" width="80" height="20" fill="#C9963A" rx="3"/>
+          <rect x="25" y="290" width="14" height="16" fill="#5C4010" rx="2"/>
+          <rect x="131" y="290" width="14" height="16" fill="#5C4010" rx="2"/>
+          <rect x="35" y="264" width="18" height="26" fill="#A07830" rx="2"/>
+          <rect x="117" y="264" width="18" height="26" fill="#A07830" rx="2"/>
+          <!-- Person in chair 1 -->
+          <ellipse cx="90" cy="208" rx="18" ry="20" fill="#2C2520"/>
+          <rect x="72" y="224" width="36" height="16" fill="#2C2520" rx="2"/>
+
+          <!-- Barber chair 2 -->
+          <rect x="185" y="250" width="110" height="50" fill="#8B6914" rx="4"/>
+          <rect x="195" y="220" width="90" height="40" fill="#A07830" rx="4"/>
+          <rect x="200" y="210" width="80" height="20" fill="#C9963A" rx="3"/>
+          <rect x="175" y="290" width="14" height="16" fill="#5C4010" rx="2"/>
+          <rect x="281" y="290" width="14" height="16" fill="#5C4010" rx="2"/>
+          <rect x="185" y="264" width="18" height="26" fill="#A07830" rx="2"/>
+          <rect x="267" y="264" width="18" height="26" fill="#A07830" rx="2"/>
+          <ellipse cx="240" cy="208" rx="18" ry="20" fill="#4A3828"/>
+          <rect x="222" y="224" width="36" height="16" fill="#4A3828" rx="2"/>
+
+          <!-- Barber chair 3 -->
+          <rect x="335" y="250" width="110" height="50" fill="#8B6914" rx="4"/>
+          <rect x="345" y="220" width="90" height="40" fill="#A07830" rx="4"/>
+          <rect x="350" y="210" width="80" height="20" fill="#C9963A" rx="3"/>
+          <rect x="325" y="290" width="14" height="16" fill="#5C4010" rx="2"/>
+          <rect x="431" y="290" width="14" height="16" fill="#5C4010" rx="2"/>
+          <rect x="335" y="264" width="18" height="26" fill="#A07830" rx="2"/>
+          <rect x="417" y="264" width="18" height="26" fill="#A07830" rx="2"/>
+          <ellipse cx="390" cy="208" rx="18" ry="20" fill="#1A1714"/>
+          <rect x="372" y="224" width="36" height="16" fill="#1A1714" rx="2"/>
+
+          <!-- Barber standing figures (silhouette) -->
+          <!-- Barber 1 -->
+          <ellipse cx="145" cy="218" rx="10" ry="11" fill="#1A1714"/>
+          <rect x="135" y="228" width="20" height="45" fill="#1A1714" rx="2"/>
+          <rect x="127" y="230" width="12" height="30" fill="#1A1714" rx="2"/>
+          <rect x="141" y="228" width="8" height="8" fill="#C9963A" rx="1"/>
+
+          <!-- Barber 2 -->
+          <ellipse cx="295" cy="218" rx="10" ry="11" fill="#1A1714"/>
+          <rect x="285" y="228" width="20" height="45" fill="#1A1714" rx="2"/>
+          <rect x="277" y="230" width="12" height="30" fill="#1A1714" rx="2"/>
+
+          <!-- Shelf with products -->
+          <rect x="0" y="215" width="480" height="6" fill="#C9963A" opacity="0.4"/>
+          <rect x="10" y="195" width="12" height="20" fill="#2980B9" rx="2" opacity="0.7"/>
+          <rect x="26" y="198" width="10" height="17" fill="#C9963A" rx="2" opacity="0.8"/>
+          <rect x="40" y="200" width="8" height="15" fill="#E74C3C" rx="2" opacity="0.7"/>
+
+          <!-- Light fixture -->
+          <line x1="240" y1="0" x2="240" y2="15" stroke="#C9963A" stroke-width="2"/>
+          <ellipse cx="240" cy="20" rx="30" ry="10" fill="#E8BF78" stroke="#C9963A" stroke-width="1.5"/>
+          <ellipse cx="240" cy="18" rx="25" ry="7" fill="#FAF6EF"/>
+          <circle cx="240" cy="20" r="4" fill="#FFF9E8"/>
+          <!-- Light glow -->
+          <ellipse cx="240" cy="40" rx="80" ry="20" fill="rgba(248,230,175,0.2)"/>
+
+          <!-- Royal Saloon text on wall -->
+          <text x="240" y="165" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#C9963A" letter-spacing="4" opacity="0.8">THE ROYAL SALOON</text>
+          <line x1="140" y1="172" x2="340" y2="172" stroke="#C9963A" stroke-width="0.8" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="about-badge-box">
+        <div class="about-badge-n">★5</div>
+        <div class="about-badge-l">Rated</div>
+      </div>
+    </div>
+    <div class="reveal-r">
+      <div class="sec-label">Why Choose Us</div>
+      <h2 class="sec-h2">Built on<br>Pride &amp; <em>Craft</em></h2>
+      <p class="sec-body">We take genuine pride in what we do. Every barber at The Royal Saloon is here because they love the craft — and it shows in every single cut.</p>
+      <div class="about-feats">
+        <div class="about-feat">
+          <div class="about-feat-icon">✂️</div>
+          <div class="about-feat-t">Master Barbers</div>
+          <div class="about-feat-d">Extensively trained in both classic and modern techniques with years of hands-on experience.</div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">✨</div>
+          <div class="about-feat-t">Premium Products</div>
+          <div class="about-feat-d">Only the finest grooming products used on every client for results that last.</div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🏆</div>
+          <div class="about-feat-t">Quality Guaranteed</div>
+          <div class="about-feat-d">We stand behind our work. Every service is delivered to the highest standard.</div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">😊</div>
+          <div class="about-feat-t">Welcoming Atmosphere</div>
+          <div class="about-feat-d">Relaxed, friendly, and comfortable. A space where everyone feels right at home.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="sec sec-alt" id="contact">
+  <div style="text-align:center;margin-bottom:5rem" class="reveal">
+    <div class="sec-label" style="justify-content:center">Get In Touch</div>
+    <h2 class="sec-h2" style="text-align:center">Come Visit<br><em>The Royal Saloon</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal-l">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon-wrap">📍</div>
+          <div>
+            <div class="contact-item-l">Location</div>
+            <div class="contact-item-v">
+              <a href="https://maps.app.goo.gl/8C58Bgtd3gU7xKtd9" target="_blank">View on Google Maps →</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-wrap">📞</div>
+          <div>
+            <div class="contact-item-l">Phone</div>
+            <div class="contact-item-v">
+              <a href="tel:07773911750">07773 911 750</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-wrap">💬</div>
+          <div>
+            <div class="contact-item-l">WhatsApp</div>
+            <div class="contact-item-v">
+              <a href="https://wa.me/447773911750?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20at%20The%20Royal%20Saloon" target="_blank">Message us directly →</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-wrap">🕐</div>
+          <div>
+            <div class="contact-item-l">Opening Hours</div>
+            <div class="contact-item-v" style="font-size:0.85rem;color:var(--mid);line-height:1.8">
+              Mon – Fri: 9:00am – 7:00pm<br>
+              Saturday: 9:00am – 6:00pm<br>
+              Sunday: 10:00am – 4:00pm
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-btns">
+        <a href="https://wa.me/447773911750?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20at%20The%20Royal%20Saloon" target="_blank" class="whatsapp-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Book via WhatsApp
+        </a>
+        <a href="tel:07773911750" class="call-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+          Call Now: 07773 911 750
+        </a>
+      </div>
+    </div>
+    <div class="map-box reveal-r">
+      <iframe
+        src="https://maps.google.com/maps?q=The+Royal+Saloon+barbers&output=embed&iwloc=near"
+        allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="The Royal Saloon Location">
+      </iframe>
+      <div class="map-footer">
+        <div>
+          <div class="map-name">The Royal Saloon</div>
+          <div class="map-sub">Premium Barbers</div>
+        </div>
+        <a href="https://maps.app.goo.gl/8C58Bgtd3gU7xKtd9" target="_blank" class="map-link">Open in Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-brand-logo">The <span>Royal</span> Saloon</div>
+      <p class="footer-brand-text">Premium barbers committed to the craft of grooming. Walk in as you are. Leave as you should be — sharp, confident, regal.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-t">Services</div>
+      <ul>
+        <li><a href="#services">Classic Cut</a></li>
+        <li><a href="#services">Beard Trim</a></li>
+        <li><a href="#services">Hot Towel Shave</a></li>
+        <li><a href="#services">Skin Fades</a></li>
+        <li><a href="#services">Kids Cut</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-t">Visit</div>
+      <ul>
+        <li><a href="https://maps.app.goo.gl/8C58Bgtd3gU7xKtd9" target="_blank">Find Us on Maps</a></li>
+        <li><a href="tel:07773911750">07773 911 750</a></li>
+        <li><a href="#process">Opening Hours</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-t">Book Now</div>
+      <ul>
+        <li><a href="https://wa.me/447773911750?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20at%20The%20Royal%20Saloon" target="_blank">WhatsApp</a></li>
+        <li><a href="tel:07773911750">Call Us</a></li>
+        <li><a href="#contact">Walk In</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 The Royal Saloon. All Rights Reserved.</div>
+    <div class="footer-copy" style="display:flex;gap:2rem">
+      <a href="tel:07773911750" style="color:inherit;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C9963A'" onmouseout="this.style.color=''">07773 911 750</a>
+      <a href="https://maps.app.goo.gl/8C58Bgtd3gU7xKtd9" target="_blank" style="color:inherit;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#C9963A'" onmouseout="this.style.color=''">Find Us</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cur');
+const curRing = document.getElementById('curRing');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    curRing.style.left = e.clientX + 'px';
+    curRing.style.top = e.clientY + 'px';
+  }, 60);
+});
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.width = '18px'; cur.style.height = '18px';
+    curRing.style.width = '52px'; curRing.style.height = '52px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.width = '10px'; cur.style.height = '10px';
+    curRing.style.width = '36px'; curRing.style.height = '36px';
+  });
+});
+
+// Scroll reveal
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 100);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => io.observe(el));
+
+// Nav shrink
+window.addEventListener('scroll', () => {
+  const n = document.getElementById('nav');
+  if (window.scrollY > 80) {
+    n.style.padding = '0.9rem 5vw';
+    n.style.boxShadow = '0 4px 30px rgba(26,23,20,0.08)';
+  } else {
+    n.style.padding = '1.6rem 5vw';
+    n.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>
